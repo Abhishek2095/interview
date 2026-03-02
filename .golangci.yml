@@ -1,0 +1,164 @@
+version: "2"
+
+run:
+    timeout: 5m
+    tests: false
+    modules-download-mode: vendor
+
+linters:
+    default: standard
+    enable:
+        # Error handling
+        - errorlint
+        - nilerr
+        - nilnil
+        - errname
+        - bodyclose
+        - noctx
+        - sqlclosecheck
+
+        # Type safety
+        - forcetypeassert
+        - unconvert
+
+        # Magic numbers & constants
+        - mnd
+        - usestdlibvars
+
+        # Bug detection
+        - durationcheck
+        - fatcontext
+        - copyloopvar
+        - reassign
+        - wastedassign
+
+        # Code quality
+        - gocritic
+        - revive
+        - unparam
+        - dupl
+        - gocyclo
+        - nestif
+        - perfsprint
+        - prealloc
+        - intrange
+
+        # Security
+        - gosec
+
+        # Style
+        - godot
+        - whitespace
+        - misspell
+
+    settings:
+        errcheck:
+            check-type-assertions: true
+            check-blank: true
+
+        govet:
+            enable-all: true
+            disable:
+                - fieldalignment
+
+        errorlint:
+            errorf: true
+            asserts: true
+            comparison: true
+
+        mnd:
+            checks:
+                - argument
+                - case
+                - condition
+                - operation
+                - return
+                - assign
+
+        gocyclo:
+            min-complexity: 15
+
+        dupl:
+            threshold: 150
+
+        nestif:
+            min-complexity: 5
+
+        gosec:
+            severity: medium
+            confidence: medium
+            excludes:
+                - G117
+
+        gocritic:
+            enabled-tags:
+                - diagnostic
+                - style
+                - performance
+                - opinionated
+
+        revive:
+            rules:
+                - name: blank-imports
+                - name: context-as-argument
+                - name: context-keys-type
+                - name: dot-imports
+                - name: error-naming
+                - name: error-return
+                - name: error-strings
+                - name: if-return
+                - name: increment-decrement
+                - name: var-naming
+                - name: range
+                - name: receiver-naming
+                - name: time-naming
+                - name: unexported-return
+                - name: indent-error-flow
+                - name: errorf
+                - name: empty-block
+                - name: superfluous-else
+                - name: unused-parameter
+                - name: unreachable-code
+                - name: redefines-builtin-id
+
+        godot:
+            scope: declarations
+            capital: false
+
+        misspell:
+            locale: US
+
+    exclusions:
+        generated: strict
+        presets:
+            - std-error-handling
+        rules:
+            - linters:
+                  - mnd
+              path: cmd/
+            - linters:
+                  - dupl
+              path: cmd/
+
+formatters:
+    enable:
+        - gofumpt
+        - goimports
+    settings:
+        gofumpt:
+            extra-rules: true
+        goimports:
+            local-prefixes:
+                - github.com/Abhishek2095/interview
+    exclusions:
+        generated: strict
+
+issues:
+    max-issues-per-linter: 0
+    max-same-issues: 0
+
+output:
+    sort-order:
+        - linter
+        - file
+    show-stats: true

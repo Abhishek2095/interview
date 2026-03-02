@@ -1,0 +1,35 @@
+# Mock generation config for vektra/mockery v3.
+# Run `mockery` at the project root to regenerate all mocks.
+
+# Use testify-based mock template (EXPECT() API is always generated in v3).
+template: testify
+
+template-data:
+  # By default, mockery passes variadic args (e.g. keysAndValues ...any) to
+  # testify's mock.Called() as a single slice. But EXPECT() sets up matchers
+  # for each arg individually. This mismatch means expectations never match.
+  # Setting unroll-variadic to true makes mockery spread each variadic element
+  # as a separate argument, so Called() and On() see the same arg count.
+  unroll-variadic: true
+
+packages:
+  github.com/Abhishek2095/interview/pkg/cache:
+    interfaces:
+      Cache:
+        config:
+          # Output mock next to the interface, in a dedicated sub-package.
+          # Import as: "github.com/.../pkg/cache/cachemock"
+          dir: "{{.InterfaceDir}}/cachemock"
+          pkgname: cachemock
+          filename: mock_cache.go
+          structname: MockCache
+
+  github.com/Abhishek2095/interview/pkg/logger:
+    interfaces:
+      Logger:
+        config:
+          # Import as: "github.com/.../pkg/logger/loggermock"
+          dir: "{{.InterfaceDir}}/loggermock"
+          pkgname: loggermock
+          filename: mock_logger.go
+          structname: MockLogger

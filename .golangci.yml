@@ -139,6 +139,10 @@ linters:
             - linters:
                   - dupl
               path: cmd/
+            - linters:
+                  - revive
+              text: "var-naming: avoid package names"
+              path: internal/user/
 
 formatters:
     enable:

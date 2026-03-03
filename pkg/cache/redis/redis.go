@@ -7,7 +7,7 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
-	"github.com/Abhishek2095/interview/internal/config"
+	"github.com/Abhishek2095/interview/internal/platform/config"
 	"github.com/Abhishek2095/interview/pkg/cache"
 	"github.com/Abhishek2095/interview/pkg/logger"
 )

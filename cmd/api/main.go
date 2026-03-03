@@ -7,9 +7,9 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/Abhishek2095/interview/internal/config"
-	"github.com/Abhishek2095/interview/internal/database"
-	"github.com/Abhishek2095/interview/internal/server"
+	"github.com/Abhishek2095/interview/internal/platform/config"
+	"github.com/Abhishek2095/interview/internal/platform/database"
+	"github.com/Abhishek2095/interview/internal/platform/server"
 	cacheredis "github.com/Abhishek2095/interview/pkg/cache/redis"
 	"github.com/Abhishek2095/interview/pkg/logger"
 	slogimpl "github.com/Abhishek2095/interview/pkg/logger/slog"

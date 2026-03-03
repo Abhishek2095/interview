@@ -9,8 +9,8 @@ import (
 
 	"github.com/pressly/goose/v3"
 
-	"github.com/Abhishek2095/interview/internal/config"
-	"github.com/Abhishek2095/interview/internal/database"
+	"github.com/Abhishek2095/interview/internal/platform/config"
+	"github.com/Abhishek2095/interview/internal/platform/database"
 	"github.com/Abhishek2095/interview/pkg/logger"
 	slogimpl "github.com/Abhishek2095/interview/pkg/logger/slog"
 )

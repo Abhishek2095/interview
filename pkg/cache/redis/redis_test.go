@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Abhishek2095/interview/internal/config"
+	"github.com/Abhishek2095/interview/internal/platform/config"
 	"github.com/Abhishek2095/interview/pkg/cache"
 	cacheredis "github.com/Abhishek2095/interview/pkg/cache/redis"
 	"github.com/Abhishek2095/interview/pkg/logger/loggermock"

@@ -17,8 +17,6 @@ packages:
     interfaces:
       Cache:
         config:
-          # Output mock next to the interface, in a dedicated sub-package.
-          # Import as: "github.com/.../pkg/cache/cachemock"
           dir: "{{.InterfaceDir}}/cachemock"
           pkgname: cachemock
           filename: mock_cache.go
@@ -28,8 +26,79 @@ packages:
     interfaces:
       Logger:
         config:
-          # Import as: "github.com/.../pkg/logger/loggermock"
           dir: "{{.InterfaceDir}}/loggermock"
           pkgname: loggermock
           filename: mock_logger.go
           structname: MockLogger
+
+  github.com/Abhishek2095/interview/internal/user:
+    interfaces:
+      UserRepository:
+        config:
+          dir: "{{.InterfaceDir}}/usermock"
+          pkgname: usermock
+          filename: mock_repository.go
+          structname: MockUserRepository
+      UserService:
+        config:
+          dir: "{{.InterfaceDir}}/usermock"
+          pkgname: usermock
+          filename: mock_service.go
+          structname: MockUserService
+
+  github.com/Abhishek2095/interview/internal/group:
+    interfaces:
+      GroupRepository:
+        config:
+          dir: "{{.InterfaceDir}}/groupmock"
+          pkgname: groupmock
+          filename: mock_repository.go
+          structname: MockGroupRepository
+      GroupService:
+        config:
+          dir: "{{.InterfaceDir}}/groupmock"
+          pkgname: groupmock
+          filename: mock_service.go
+          structname: MockGroupService
+
+  github.com/Abhishek2095/interview/internal/transaction:
+    interfaces:
+      TransactionRepository:
+        config:
+          dir: "{{.InterfaceDir}}/txnmock"
+          pkgname: txnmock
+          filename: mock_repository.go
+          structname: MockTransactionRepository
+      TransactionService:
+        config:
+          dir: "{{.InterfaceDir}}/txnmock"
+          pkgname: txnmock
+          filename: mock_service.go
+          structname: MockTransactionService
+      TransactionCreator:
+        config:
+          dir: "{{.InterfaceDir}}/txnmock"
+          pkgname: txnmock
+          filename: mock_creator.go
+          structname: MockTransactionCreator
+
+  github.com/Abhishek2095/interview/internal/app:
+    interfaces:
+      UserValidator:
+        config:
+          dir: "{{.InterfaceDir}}/appmock"
+          pkgname: appmock
+          filename: mock_user_validator.go
+          structname: MockUserValidator
+      GroupValidator:
+        config:
+          dir: "{{.InterfaceDir}}/appmock"
+          pkgname: appmock
+          filename: mock_group_validator.go
+          structname: MockGroupValidator
+      TransactionRepo:
+        config:
+          dir: "{{.InterfaceDir}}/appmock"
+          pkgname: appmock
+          filename: mock_transaction_repo.go
+          structname: MockTransactionRepo
